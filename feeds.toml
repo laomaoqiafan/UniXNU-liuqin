@@ -15,26 +15,10 @@ version = "10063.141.1"
 driverkit_tag = "xnu-10063.121.3"    # earlier tag that still has iokit/DriverKit headers
 trustcache_tag = "xnu-8796.101.5"    # earlier tag that still has EXTERNAL_HEADERS/TrustCache
 
-[[source]]
-name = "libplatform"
-kind = "refer"
-git = "https://github.com/apple-oss-distributions/libplatform.git"
-ref = "libplatform-316.100.10"
-commit = "a00a4cc36da2110578bcf3b8eeeeb93dcc7f4e11"
-
-[[source]]
-name = "libdispatch"
-kind = "refer"
-git = "https://github.com/apple-oss-distributions/libdispatch.git"
-ref = "libdispatch-1477.100.9"
-commit = "30fe6a7d945340ce69cef121132f049e810089a5"
-
-[[source]]
-name = "AvailabilityVersions"
-kind = "refer"
-git = "https://github.com/apple-oss-distributions/AvailabilityVersions.git"
-ref = "AvailabilityVersions-141.1"
-commit = "933f9360f1b70dfbda5548386a3d65e0358b4f7d"
+# libplatform, libdispatch, AvailabilityVersions, libpthread and IOStorageFamily are pinned by
+# the OS profile (profiles/os/macos-27.3-26C5035r/profile.toml). This file is read again as the
+# device repository's feeds.toml (the fork is both core and device), so defining them here would
+# override the macOS pins with the older core defaults and fail the storage-header commit check.
 
 [[source]]
 name = "edk2"
@@ -51,24 +35,10 @@ submodules = [
 ]
 
 [[source]]
-name = "libpthread"
-kind = "refer"
-git = "https://github.com/apple-oss-distributions/libpthread.git"
-ref = "libpthread-519.120.4"
-commit = "c0e60fb5ecfc54cf379c261d3f9572cc22ded891"
-
-[[source]]
 name = "corecrypto-2023"
 kind = "refer"
 git = "https://github.com/ONLYA/corecrypto-2023.git"
 commit = "11fba65b12d8830630e248dfa8344caf8b065f26"
-
-[[source]]
-name = "IOStorageFamily"
-kind = "refer"
-git = "https://github.com/apple-oss-distributions/IOStorageFamily.git"
-ref = "main"
-commit = "e45fbe30a7879e0b16e26dddb78538f1b00e0bff"
 
 # Board SoC layer (vendored SM8475 common support in this repository).
 [[source]]
