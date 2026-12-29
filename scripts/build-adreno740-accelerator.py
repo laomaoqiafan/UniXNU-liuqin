@@ -78,7 +78,7 @@ while i < len(args):
 cmd += ['-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter', '-Wno-unnecessary-virtual-specifier', '-Wno-c99-designator',
         '-Wno-reorder-init-list', '-Wno-deprecated-enum-enum-conversion', '-Wno-overloaded-virtual',
         '-I', str(ROOT / '.cache/xnu-work/osfmk')]
-cmd.insert(0, '-Wno-unknown-warning-option')  # Xcode 26.3 clang lacks some -Wno names used below
+cmd.insert(1, '-Wno-unknown-warning-option')  # Xcode 26.3 clang lacks some -Wno names used below
 subprocess.run(cmd, cwd=record['directory'], check=True)
 
 raw = obj.read_bytes()

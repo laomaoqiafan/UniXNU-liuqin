@@ -58,7 +58,7 @@ def compile_command(record, source, output, includes, extra):
         command += ['-Wno-c99-designator', '-Wno-reorder-init-list',
                     '-Wno-deprecated-enum-enum-conversion', '-Wno-unnecessary-virtual-specifier']
     command += ['-mgeneral-regs-only', '-MD', '-MF', str(output.with_suffix('.d')), *extra]
-    command.insert(0, '-Wno-unknown-warning-option')  # Xcode 26.3 clang lacks some -Wno names used above
+    command.insert(1, '-Wno-unknown-warning-option')  # Xcode 26.3 clang lacks some -Wno names used above
     return command
 
 
