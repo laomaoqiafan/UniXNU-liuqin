@@ -1,8 +1,8 @@
-diff -ruN a/bsd/kern/kern_exec.c b/bsd/kern/kern_exec.c
---- a/bsd/kern/kern_exec.c	2026-12-16 19:01:31
-+++ b/bsd/kern/kern_exec.c	2026-12-19 07:44:57
-@@ -6897,6 +6897,34 @@
- 		imgp->ip_envc++;
+diff --git a/bsd/kern/kern_exec.c b/bsd/kern/kern_exec.c
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -7053,6 +7053,35 @@ exec_extract_strings(struct image_params *imgp)
+ 		}
  	}
  
 +	/* Liuqin media audio-session compatibility (v13-media5): inject
@@ -33,18 +33,19 @@ diff -ruN a/bsd/kern/kern_exec.c b/bsd/kern/kern_exec.c
 +		}
 +	}
 +
++
  	/* Save space for envv[] NULL terminator */
  	if (imgp->ip_argspace < new_ptr_size) {
  		error = E2BIG;
-diff -ruN a/security/mac_base.c b/security/mac_base.c
---- a/security/mac_base.c	2026-12-16 19:01:34
-+++ b/security/mac_base.c	2026-12-19 07:44:57
-@@ -88,7 +88,20 @@
+diff --git a/security/mac_base.c b/security/mac_base.c
+--- a/security/mac_base.c
++++ b/security/mac_base.c
+@@ -88,6 +88,19 @@
  #include <sys/proc_internal.h>
  #include <sys/kauth.h>
  #include <sys/sysproto.h>
 +#include <pexpert/pexpert.h>
- 
++
 +static bool
 +liuqin_is_media_inj_proc(const char *name)
 +{
@@ -56,11 +57,10 @@ diff -ruN a/security/mac_base.c b/security/mac_base.c
 +	       strcmp(name, "mediaplaybackd") == 0 ||
 +	       strcmp(name, "MobileSafari") == 0;
 +}
-+
+ 
  #include <mach/exception_types.h>
  #include <mach/vm_types.h>
- #include <mach/vm_prot.h>
-@@ -1614,6 +1627,24 @@
+@@ -1614,6 +1627,24 @@ __mac_syscall(proc_t p, struct __mac_syscall_args *uap, int *retv __unused)
  	}
  
  done:
