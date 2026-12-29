@@ -29,9 +29,17 @@ on:
         required: false
         default: "0x84750A0B0C0D0001"
       xcode:
-        description: "Xcode version of the macos-26 image (/Applications/Xcode_<version>.app)"
+        description: "Xcode version of the runner image (/Applications/Xcode_<version>.app): 26.6 on macos-26, 26.3 on macos-15"
         required: true
         default: "26.6"
+      runner:
+        description: "Runner label: macos-26 or macos-15 (both arm64; pick whichever has capacity)"
+        required: true
+        default: "macos-26"
+        type: choice
+        options:
+          - macos-26
+          - macos-15
 
 permissions:
   contents: read
@@ -51,8 +59,8 @@ defaults:
 
 jobs:
   build:
-    # macos-26 is arm64 and carries the Xcode 26 line the kernel build is developed with.
-    runs-on: macos-26
+    # macos-26 / macos-15 are both arm64; selectable because macos-26 capacity is often exhausted.
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 360
     env:
       DEVELOPER_DIR: /Applications/Xcode_${{ inputs.xcode }}.app/Contents/Developer
